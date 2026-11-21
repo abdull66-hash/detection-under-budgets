@@ -35,3 +35,10 @@
 - Failed: my time estimates for the long runs were too low twice. The floor of 5 flows per stratum used more than the 0.1% budget, so I changed it to 1. I first thought campaign detection is always above recall, but host-keyed at 5% showed it is not.
 - Next: Day 5. Final figures (recall vs budget, campaign detection vs budget, policy comparison, minimum budget), the host-keyed spread with many mask seeds, and the report draft.
 - Correction (Day 5): the Day 4 note said policy D has a false positive rate cost. At the same budget it raises more false alarms, but it also finds about 9 times more attacks, and its precision matches uniform (0.912 and 0.908 at 5%). There is no extra cost per detection.
+
+
+## Project 1, Day 5 (continued)
+- Did: I made figures 1 to 3, the summary table, the captions and the scorer checks. I ran four robustness checks (source-IP key, scorer without the port, whole host pairs held out, three random splits).
+- Found: uniform, stratified and host-keyed results are the same on three splits. Policy D is lower on splits 1 and 2 (recall at 5%: 0.4747, 0.3358, 0.3375) because the depth-3 scorer tree differs. It reaches 90% campaign detection at a 1% budget on split 0 and at 5% on splits 1 and 2.
+- Failed: I said policy D reaches 90% at ten times lower budgets. That holds for the main split only (2 to 10 times across the three splits).
+- Next: fill in LICENSE, CITATION.cff, ETHICS_AND_SCOPE.md and the root README, write run_all.py, then REPORT.md and the clean-clone test.

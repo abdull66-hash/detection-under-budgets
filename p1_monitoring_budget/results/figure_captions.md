@@ -1,4 +1,5 @@
 # Figure captions (checked against the printed plot data)
+Figures 1 to 3 use the main split (split seed 0, 243 campaigns). On two other random splits the attack-aware policy gives lower values (see the robustness section in regime_notes.md). The other three policies give about the same values.
 
 ## Figure 1: fig1_recall_vs_budget
 Flow-level attack recall against the budget (share of flow records kept) for four sampling policies. Random forest, TTL columns dropped, trained on the full training set (regime i). Uniform, stratified and attack-aware: mean over 5 seeds with a 95% bootstrap interval. Host-keyed: mean over 100 hash seeds, with the band showing the 2.5% to 97.5% range. At a 0.1% budget the band is 0 to 0 because 98 of the 100 hash seeds keep no attack flow, so the mean (0.0004) lies above it. Dashed line: recall equal to the budget. The budget axis is logarithmic. The recall axis is symlog so that 0 can be shown. The attack-aware policy uses labels through its scorer.
