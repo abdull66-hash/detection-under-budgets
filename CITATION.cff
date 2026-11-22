@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Detection Under Budgets"
+authors:
+  - family-names: "ALHASSAN"
+    given-names: "ABDUL-LATIF"
+repository-code: "https://github.com/abdull66-hash/detection-under-budgets"
+license: MIT
+abstract: "Small, reproducible studies of attack detection under limited budgets. Project 1 measures how much machine-learning intrusion detection survives when only a fraction of network flows can be monitored, for four sampling policies and budgets from 100% down to 0.1%, on the NF-UNSW-NB15-v2 dataset."
+keywords:
+  - intrusion detection
+  - traffic sampling
+  - NetFlow
+  - machine learning
