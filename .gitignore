@@ -1,25 +1,25 @@
-# I will ignore my virtual environment
+# Virtual environment
 .venv/
 
-# I will ignore Python cache files
+# Python cache files
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# I will ignore notebook checkpoints
+# Notebook checkpoints
 .ipynb_checkpoints/
 
-# I will ignore all downloaded data, but keep the download script and notes
+# Downloaded data is not committed. Only the notes and the check script stay.
 data/*
 !data/README.md
 !data/download.py
 !data/checksums.txt
 
-# I will ignore large data file types anywhere in the repo
+# Large data file types, anywhere in the repo
 *.parquet
 *.feather
 *.pkl
 
-# I will ignore editor and system files
+# Editor and system files
 .vscode/
 .DS_Store
