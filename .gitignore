@@ -23,3 +23,6 @@ data/*
 # Editor and system files
 .vscode/
 .DS_Store
+
+# Printed output of run_all.py
+p1_monitoring_budget/logs/

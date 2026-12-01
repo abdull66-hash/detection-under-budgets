@@ -29,4 +29,4 @@ def save_figure(fig, path_without_extension):
 
     # I will save a PNG for quick viewing and a PDF for the report
     fig.savefig(base.with_suffix(".png"), dpi=200, bbox_inches="tight")
-    fig.savefig(base.with_suffix(".pdf"), bbox_inches="tight")
+    fig.savefig(base.with_suffix(".pdf"), bbox_inches="tight", metadata={"CreationDate": None})

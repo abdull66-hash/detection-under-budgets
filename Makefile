@@ -1,31 +1,38 @@
-# I will list the targets that are commands, not files
-.PHONY: setup data test p1 p2 p3 all clean
+# Commands for the repository. This file needs "make".
+# On Windows without make, run the python commands directly.
 
-# I will install all packages from my pinned requirements
+.PHONY: setup data test p1 p1-quick p2 p3 all clean
+
+# Install the packages
 setup:
 	pip install -r requirements.txt
 
-# I will download the datasets (script comes later)
+# Check that the dataset is in data/ and is not damaged
 data:
 	python data/download.py
 
-# I will run all my unit tests
+# Run all unit tests
 test:
 	python -m pytest -v
 
-# I will run each project (these get filled in as I build them)
+# Project 1: run every step and save the results
 p1:
-	@echo "Project 1 is not built yet"
+	python run_all.py
 
+# Project 1: quick check of the setup (tests, dataset check, EDA)
+p1-quick:
+	python run_all.py --quick
+
+# Projects 2 and 3 are not built yet
 p2:
 	@echo "Project 2 is not built yet"
 
 p3:
 	@echo "Project 3 is not built yet"
 
-# I will run everything
+# Run everything
 all: p1 p2 p3
 
-# I will remove caches, but never my data
+# Remove cache folders. The data is never removed.
 clean:
 	rm -rf .pytest_cache __pycache__
