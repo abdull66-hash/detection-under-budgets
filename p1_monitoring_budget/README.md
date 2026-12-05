@@ -13,7 +13,7 @@ Hypotheses (set before the experiments):
 
 ## Headline result
 
-At a 1% budget, uniform sampling keeps flow-level attack recall at 0.0103 [0.0101, 0.0105] but still detects 0.547 [0.523, 0.570] of the 243 attack campaigns (random forest, 5 seeds, 95% bootstrap intervals). An attack-aware sampler that uses labels through a small scorer detects 0.936 [0.922, 0.947] of the campaigns on the main split, and 0.743 to 0.757 on two other random splits.
+At a 1% budget, uniform sampling keeps flow-level attack recall at 0.0103 [0.0101, 0.0105] but still detects 0.5465 [0.5226, 0.5695] of the 243 attack campaigns (random forest, 5 seeds, 95% bootstrap intervals). An attack-aware sampler that uses labels through a small scorer detects 0.9358 [0.9218, 0.9465] of the campaigns on the main split, and 0.7432 to 0.7572 on two other random splits.
 
 ## Method
 
@@ -62,10 +62,10 @@ Random forest, TTL columns dropped, regime (i), main split. Full captions are in
 
 | policy | smallest budget, 90% campaigns (primary) | smallest budget, 90% campaigns (coarse) | recall at 1% | recall at 5% | campaigns detected at 1% | campaigns detected at 5% | false alarms per 100k benign at 5% | precision at 5% |
 |---|---|---|---|---|---|---|---|---|
-| uniform | 0.1 | 0.05 | 0.010 [0.010, 0.011] | 0.050 [0.049, 0.051] | 0.546 [0.523, 0.570] | 0.863 [0.849, 0.880] | 20.9 | 0.908 |
-| stratified | 0.1 | 0.05 | 0.017 [0.017, 0.017] | 0.058 [0.057, 0.058] | 0.575 [0.565, 0.592] | 0.870 [0.863, 0.877] | 18.9 | 0.927 |
-| attack-aware (uses labels) | 0.01 | 0.01 | 0.095 [0.093, 0.096] | 0.475 [0.474, 0.476] | 0.936 [0.922, 0.947] | 0.991 [0.987, 0.994] | 190.7 | 0.912 |
-| host-keyed* | 1.0 | 0.5 | 0.009 [0.000, 0.058] | 0.046 [0.000, 0.127] | 0.009 [0.000, 0.050] | 0.046 [0.000, 0.123] | 14.6 | 0.89 |
+| uniform | 0.1 | 0.05 | 0.0103 [0.0101, 0.0105] | 0.0500 [0.0492, 0.0508] | 0.5465 [0.5226, 0.5695] | 0.8634 [0.8494, 0.8799] | 20.9 | 0.908 |
+| stratified | 0.1 | 0.05 | 0.0172 [0.0171, 0.0174] | 0.0576 [0.0567, 0.0583] | 0.5753 [0.5646, 0.5918] | 0.8700 [0.8626, 0.8774] | 18.9 | 0.927 |
+| attack-aware (uses labels) | 0.01 | 0.01 | 0.0949 [0.0931, 0.0964] | 0.4747 [0.4736, 0.4760] | 0.9358 [0.9218, 0.9465] | 0.9909 [0.9868, 0.9942] | 190.7 | 0.912 |
+| host-keyed* | 1.0 | 0.5 | 0.0093 [0.0000, 0.0575] | 0.0457 [0.0000, 0.1271] | 0.0095 [0.0000, 0.0496] | 0.0462 [0.0000, 0.1235] | 14.6 | 0.89 |
 
 \* Host-keyed: the intervals are the 2.5% to 97.5% range over 100 hash seeds, not bootstrap intervals. Its smallest budgets come from the 5-seed run. Its realized share of kept flows differs a lot from the budget.
 
@@ -75,7 +75,7 @@ What the results show:
 - **Stratified:** it beats uniform only at the lowest budgets, because 249 of the 261 strata contain only attack flows. This is a property of the dataset, not of stratified sampling in general.
 - **Host-keyed:** its mean recall is close to uniform, but at a 0.1% budget 98 of 100 hash seeds keep no attack flow.
 - **Training on sampled data (regime ii):** recall and campaign detection change by at most 0.007 for random forest in the checked cells (0.0091 for the other two models). False alarms of the attack-aware sampler are lower in regime (ii) (96.6 against 190.7 per 100,000 benign flows at 5%, random forest).
-- **TTL columns:** keeping them changes recall by at most 0.0001 for random forest.
+- **TTL columns:** with no sampling, random forest recall is 0.9982 without them and 0.9984 with them. At a 5% budget the difference is at most 0.0001 for all four policies.
 
 More numbers and checks: [`results/baseline_notes.md`](results/baseline_notes.md), [`results/regime_notes.md`](results/regime_notes.md) and [`results/sampling_notes.md`](results/sampling_notes.md).
 

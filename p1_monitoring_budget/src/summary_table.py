@@ -18,8 +18,8 @@ NAMES = {
 
 
 def fmt(mean, low, high):
-    # Text like 0.095 [0.093, 0.097]
-    return f"{mean:.3f} [{low:.3f}, {high:.3f}]"
+    # Text like 0.0949 [0.0931, 0.0964]
+    return f"{mean:.4f} [{low:.4f}, {high:.4f}]"
 
 
 def with_interval(policy, budget, metric, summary, spread):

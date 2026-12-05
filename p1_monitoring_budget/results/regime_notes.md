@@ -45,7 +45,7 @@ Numbers: random forest, TTL dropped, mean over 5 seeds (see `results_summary.csv
 ## Other models (regime i, main run, 5-seed means)
 - Recall and campaign detection at 1% and 5% budgets are about the same for logistic regression, random forest and LightGBM. Recall at 5%, uniform: 0.0499, 0.0500, 0.0500. Policy D: 0.4726, 0.4747, 0.4744.
 - Logistic regression raises more false alarms: uniform at 5% gives 85.8 per 100,000 benign flows, against 20.9 for random forest and 21.9 for LightGBM.
-- Keeping the TTL columns changes recall by at most 0.0001 for random forest, and false alarms by at most 1.5 per 100,000 (uniform at 5%: 20.9 without TTL, 20.2 with TTL).
+- Keeping the TTL columns (random forest, regime i, 5% budget): recall differs by at most 0.0001 for all four policies (policy D 0.4747 without TTL and 0.4748 with TTL). False alarms differ by at most 1.5 per 100,000 benign flows (uniform 20.9 and 20.2, policy D 190.7 and 189.2). With no sampling recall is 0.9982 without and 0.9984 with the TTL columns. Other budgets were not compared.
 
 ## Recall for each attack class at a 5% budget (random forest, regime i)
 - Uniform: 0.049 to 0.061 for every class. The highest is Worms (0.0612), with only 49 test flows.
